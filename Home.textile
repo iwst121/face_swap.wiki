@@ -75,34 +75,35 @@ export QT_PLUGIN_PATH=/home/zmce/anaconda2/plugins
 "/usr/lib/x86_64-linux-gnu/libglut.so"
 
 (2)修改代码face_swap_image.cpp和face_swap_batch.cpp
+
 #include <GL/freeglut.h>
+
 #if 0
-        QApplication a(argc, argv);
-
-        QSurfaceFormat surfaceFormat;
-        surfaceFormat.setMajorVersion(1);
-        surfaceFormat.setMinorVersion(5);
-
-        QOpenGLContext openGLContext;
-        openGLContext.setFormat(surfaceFormat);
-        openGLContext.create();
-        if (!openGLContext.isValid()) return -1;
-
-        QOffscreenSurface surface;
-        surface.setFormat(surfaceFormat);
-        surface.create();
-        if (!surface.isValid()) return -2;
-
-        openGLContext.makeCurrent(&surface);
+				QApplication a(argc, argv);
+				
+				QSurfaceFormat surfaceFormat;
+				surfaceFormat.setMajorVersion(1);
+				surfaceFormat.setMinorVersion(5);
+				
+				QOpenGLContext openGLContext;
+				openGLContext.setFormat(surfaceFormat);
+				openGLContext.create();
+				if (!openGLContext.isValid()) return -1;
+				
+				QOffscreenSurface surface;
+				surface.setFormat(surfaceFormat);
+				surface.create();
+				if (!surface.isValid()) return -2;
+				
+				openGLContext.makeCurrent(&surface);
 #else
-		// Initialize OpenGL context
-		int width  = 640;
-		int height = 640;
-		glutInit(&argc, argv);
-		glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
-		glutInitContextVersion(1, 5);
-		glutInitContextFlags(GLUT_FORWARD_COMPATIBLE | GLUT_DEBUG);
-		glutInitWindowSize(width, height);
-		glutCreateWindow("face_swap_image");
+				// Initialize OpenGL context
+				int width  = 640;
+				int height = 640;
+				glutInit(&argc, argv);
+				glutInitDisplayMode(GLUT_DEPTH | GLUT_DOUBLE | GLUT_RGBA);
+				glutInitContextVersion(1, 5);
+				glutInitContextFlags(GLUT_FORWARD_COMPATIBLE | GLUT_DEBUG);
+				glutInitWindowSize(width, height);
+				glutCreateWindow("face_swap_image");
 #endif
-
