@@ -114,7 +114,11 @@ export QT_PLUGIN_PATH=/home/zmce/anaconda2/plugins
 				glutCreateWindow("face_swap_image");
 #endif
 
-11.Ubuntu 16 + OpenCV 3 + Cuda 8.0 编译Bug
+11.opencv
+cmake编译：
+cmake -D BUILD_TIFF=ON ..
+
+Ubuntu 16 + OpenCV 3 + Cuda 8.0 编译Bug
 
 编译时会出现如下已知错误error: no default constructor exists for class "thrust::detail::execute_with_allocator<cv::cuda::device::ThrustAllocator, thrust::system::cuda::detail::execute_on_stream_base>"。解决方案为：
 
