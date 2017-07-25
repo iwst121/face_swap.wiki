@@ -1,4 +1,10 @@
 1.编译caffe
+在编译之前需要安装依赖包：
+sudo apt-get install build-essential
+sudo apt-get install vim cmake git
+sudo apt-get install libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev libgflags-dev libgoogle-glog-dev liblmdb-dev protobuf-compiler
+
+接下来通过cmake编译安装caffe
 cmake -DBUILD_SHARED_LIB=ON  -DBLAS=open  ..
 make -j 12 && make install  
 make all runtest
@@ -107,3 +113,16 @@ export QT_PLUGIN_PATH=/home/zmce/anaconda2/plugins
 				glutInitWindowSize(width, height);
 				glutCreateWindow("face_swap_image");
 #endif
+
+11.Ubuntu 16 + OpenCV 3 + Cuda 8.0 编译Bug
+
+编译时会出现如下已知错误error: no default constructor exists for class "thrust::detail::execute_with_allocator<cv::cuda::device::ThrustAllocator, thrust::system::cuda::detail::execute_on_stream_base>"。解决方案为：
+
+    下载https://github.com/thrust/thrust的cuda-next-release分支
+    把CUDA\v8.0\include\thrust\ 重命名为 thrust_old
+    建立软链接`CUDA\v8.0\include\thrust\ 到 ...cuda-next-release\thrust
+
+    参考:
+    　　1.OpenCV 3.0 Build Error Cuda 8.0
+    　　2.Opencv 3.1. CUDA 8 compatibility issues
+    　　3.thrust 1.8.3 exclusive_scan with custom temporary allocation, no default constructor error
